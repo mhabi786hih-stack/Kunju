@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>Hey Kunju!</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
+    color:#f7f1e8;background:radial-gradient(circle at 50% 15%,#33252b 0,#171419 42%,#09090c 100%);
+    font-family:Georgia,"Times New Roman",serif}
+  .card{width:min(100%,460px);text-align:center;padding:38px 25px;border:1px solid #80664e;
+    border-radius:24px;background:rgba(18,16,19,.88);box-shadow:0 18px 60px #0008}
+  .pig{font-size:38px;margin-bottom:14px}
+  h1{font-size:clamp(30px,8vw,42px);font-weight:normal;margin:0 0 12px;color:#e8c99b}
+  .sub{font-family:Arial,sans-serif;color:#c9bdba;line-height:1.6;margin:0 auto 25px;max-width:320px}
+  label{display:block;text-align:left;font:13px Arial,sans-serif;color:#d9c9b6;margin:0 0 8px}
+  input{width:100%;padding:15px 16px;border:1px solid #80664e;border-radius:12px;background:#0d0c10;color:#fff;
+    font-size:18px;letter-spacing:5px;text-align:center;outline:none}
+  input:focus{border-color:#e8c99b;box-shadow:0 0 0 3px #e8c99b22}
+  button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:#e8c99b;color:#211810;
+    font-size:15px;font-weight:bold;letter-spacing:1px;cursor:pointer}
+  button:focus-visible{outline:3px solid white;outline-offset:3px}
+  #error{min-height:22px;margin:12px 0 0;color:#ffb5b5;font:13px Arial,sans-serif}
+  #videoArea{display:none;margin-top:25px}
+  #videoArea p{font:14px Arial,sans-serif;color:#d9c9b6;line-height:1.5}
+  .videoFrame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .tiny{font:11px Arial,sans-serif;color:#8f8584;margin-top:25px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="pig" aria-hidden="true">🐷 ♡</div>
+  <h1>Hey Kunju!</h1>
+  <p class="sub">I've kept a little something special for you.<br>Enter the secret password to unlock it. ♡</p>
+
+  <form id="unlockForm">
+    <label for="password">YOUR SECRET PASSWORD</label>
+    <input id="password" type="password" inputmode="numeric" autocomplete="off"
+      placeholder="Enter password" aria-label="Enter password" required>
+    <button type="submit">UNLOCK ♡</button>
+    <p id="error" role="status" aria-live="polite"></p>
+  </form>
+
+  <section id="videoArea" aria-live="polite">
+    <p>Just for you, Kunju. Enjoy! ♡</p>
+    <div class="videoFrame">
+      <iframe id="video" title="A special video for Kunju"
+        src="about:blank" allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+  </section>
+  <div class="tiny">A little surprise, made with care ♡</div>
+</main>
+<script>
+  // This is a simple presentation password, not strong security.
+  const PASSWORD = "3672";
+  const VIDEO_EMBED = "https://drive.google.com/file/d/15KdbqLIbLcKZZGb4wrohLA8zvJC_jUa4/preview";
+
+  document.getElementById("unlockForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const entered = document.getElementById("password").value.trim();
+    const error = document.getElementById("error");
+    if (entered === PASSWORD) {
+      error.textContent = "";
+      document.getElementById("unlockForm").style.display = "none";
+      document.getElementById("videoArea").style.display = "block";
+      document.getElementById("video").src = VIDEO_EMBED;
+    } else {
+      error.textContent = "That isn't the password. Try again, Kunju. ♡";
+      document.getElementById("password").select();
+    }
+  });
+</script>
+</body>
+</html>
